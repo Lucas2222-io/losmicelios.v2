@@ -1844,3 +1844,22 @@ h1 .acento {
     margin-top: 18px;
     font-size: clamp(1rem, 2vw, 1.25rem);
 }
+
+/* Las cabañas no pueden ser más anchas que la pantalla */
+.cabanas > .carousel-container {
+    width: 100%;
+    min-width: 0;
+}
+
+.carousel-track { min-width: 0; }
+
+@media (max-width: 900px) {
+    /* el carrusel llega hasta los bordes de la pantalla */
+    .cabanas > .carousel-container {
+        width: auto;
+        align-self: stretch;
+        margin: 0;
+    }
+
+    .cabin-card { grid-template-columns: minmax(0, 1fr); }
+}
