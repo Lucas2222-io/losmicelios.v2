@@ -1,0 +1,1831 @@
+/* =========================================
+   TOKENS
+   (las fuentes se cargan con <link> en el <head> del HTML)
+   ========================================= */
+:root {
+    /* Paleta base */
+    --olive-900: #1e2618;
+    --olive-800: #333d29;
+    --olive-600: #606c38;
+    --sage-200: #dde5b6;
+    --cream-100: #fefae0;
+    --cream-200: #f0ead2;
+    --page-bg: #c2c5aa;
+
+    /* Paleta sección cabañas */
+    --forest-900: #283b2b;   /* títulos */
+    --forest-700: #354b36;   /* botones, enlaces, barra de progreso */
+    --moss-500: #66745a;     /* subtítulo, bordes de flechas */
+    --moss-400: #839078;     /* hover de enlaces */
+    --text-muted: #6d7565;   /* párrafo del encabezado */
+    --text-soft: #73796e;    /* párrafo de cada cabaña */
+    --card-bg: #fffdf3;
+    --track-bg: #d8ddc9;
+
+    /* Tipografías */
+    --font-display: 'Fraunces', Georgia, serif;                   /* títulos */
+    --font-text: 'Figtree', 'Helvetica Neue', sans-serif;         /* párrafos */
+    --font-body: 'Roboto Condensed', 'Arial Narrow', sans-serif;  /* nav y botones */
+
+    --header-h: 76px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================
+   RESET + BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 30px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-text);
+    font-size: 17px;
+    line-height: 1.6;
+    background-color: var(--page-bg);
+    color: black;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--olive-600);
+    color: var(--cream-100);
+}
+
+:focus-visible {
+    outline: 2px solid var(--sage-200);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 200;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--sage-200);
+    color: var(--olive-900);
+    font-family: var(--font-body);
+    font-weight: 600;
+    transition: top 0.2s var(--ease);
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* =========================================
+   HEADER + NAV
+   ========================================= */
+header {
+    position: fixed;
+    top: 15px;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(1300px, 92%);
+    height: var(--header-h);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+}
+
+header img {
+    height: 90px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    margin-top: 10px;
+    min-width: 0;
+    padding: 6px;
+
+    background: rgba(30, 38, 24, 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid rgba(240, 234, 210, 0.14);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(20, 26, 16, 0.25);
+}
+
+header nav a {
+    padding: 10px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+
+    font-family: var(--font-text);
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: white;
+
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+header nav a:hover {
+    background-color: rgba(240, 234, 210, 0.14);
+    color: var(--cream-100);
+}
+
+header nav a[aria-current="page"] {
+    background-color: rgba(240, 234, 210, 0.2);
+    color: var(--cream-100);
+}
+
+/* El CTA se define solo con la clase .nav-cta */
+header nav a.nav-cta {
+    margin-left: 6px;
+    padding: 11px 22px;
+    background-color: var(--sage-200);
+    color: var(--olive-900);
+    font-weight: 600;
+}
+
+header nav a.nav-cta:hover {
+    background-color: var(--cream-100);
+    color: var(--olive-900);
+}
+
+header nav a:only-child {
+    margin-left: 0;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 8% 80px;
+    overflow: hidden;
+    background-color: var(--olive-800);
+}
+
+.hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(30, 38, 24, 0.8) 0%,
+        rgba(30, 38, 24, 0.6) 35%,
+        rgba(30, 38, 24, 0.65) 100%
+    );
+    z-index: 1;
+}
+
+.hero .contenido {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    text-align: center;
+    color: var(--cream-100);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Título: Fraunces liviana, grande y apretada --- */
+.hero h1 {
+    color: white;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 8vw, 110px); /* fluido: 42px → 110px */
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+h1 .acento {
+    color: var(--sage-200);
+    font-style: italic;
+    font-weight: 300;
+    font-family: var(--font-display);
+}
+
+.hero p {
+    font-family: var(--font-text);
+    font-size: 18px;
+    font-weight: 300;
+}
+
+
+/* --- Entrada del título: palabra por palabra (usa el --i del HTML) --- */
+.w {
+    display: inline-block;   /* necesario para poder animar transform */
+    animation: palabra-in 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 90ms + 150ms);
+}
+
+@keyframes palabra-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.35em);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================
+   BOTONES DEL HERO
+   ========================================= */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: clamp(40px, 6vw, 50px);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 30px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-shadow: none;
+    cursor: pointer;
+
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+                border-color 0.25s var(--ease), transform 0.15s var(--ease);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Principal: mismo verde salvia que el CTA de la nav */
+.btn-primary {
+    background-color: var(--sage-200);
+    color: var(--olive-900);
+}
+
+.btn-primary:hover {
+    background-color: var(--cream-100);
+}
+
+/* Secundario: contorno sobre vidrio */
+.btn-secondary {
+    background-color: rgba(30, 38, 24, 0.25);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-color: rgba(254, 250, 224, 0.65);
+    color: var(--cream-100);
+}
+
+.btn-secondary:hover {
+    background-color: var(--cream-100);
+    border-color: var(--cream-100);
+    color: var(--olive-900);
+}
+
+/* =====================================
+   SECCION CABAÑAS
+===================================== */
+
+.cabanas {
+    background-color: var(--cream-100);
+    min-height: 100vh;
+    min-height: 100svh;
+
+    /* Contenido centrado verticalmente en la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* Arriba dejamos lugar para el header fijo */
+    padding: calc(var(--header-h) + 40px) 8% 50px;
+    overflow: hidden;
+
+    /* Cancela el scroll-padding del html para que la sección
+       quede pegada al borde superior de la pantalla */
+    scroll-margin-top: calc(-1 * (var(--header-h) + 30px));
+}
+
+/* El outline salvia del foco no se ve sobre fondo crema */
+.cabanas :focus-visible {
+    outline-color: var(--olive-600);
+}
+
+.cabanas-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.section-subtitle {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--moss-500);
+}
+
+.cabanas-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--forest-900);
+    margin: 15px 0;
+}
+
+.cabanas-header h2 em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+}
+
+.cabanas-header p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   CARRUSEL PRINCIPAL
+===================================== */
+
+.carousel-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* El carrusel es un scroll horizontal nativo con "imán" (scroll-snap):
+   en celular se desliza con el dedo, y la tarjeta siguiente asoma a la derecha */
+.carousel-track {
+    display: flex;
+    gap: 20px;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;           /* oculta la barra de scroll */
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.cabin-card {
+    flex: 0 0 92%;                   /* el 12% restante es la vista previa de la siguiente */
+    min-width: 0;
+    scroll-snap-align: start;
+    transition: opacity 0.4s ease;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+/* =====================================
+   GALERIA DE IMAGENES
+===================================== */
+
+.cabin-gallery {
+    position: relative;
+    height: 470px;
+    overflow: hidden;
+}
+
+.cabin-gallery img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.cabin-gallery img.active {
+    opacity: 1;
+}
+
+
+/* =====================================
+   FLECHAS DE GALERIA
+===================================== */
+
+.gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    z-index: 3;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(254, 250, 224, 0.9);
+    color: var(--forest-900);
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.gallery-btn:hover {
+    background: var(--forest-700);
+    color: white;
+}
+
+.gallery-prev {
+    left: 15px;
+}
+
+.gallery-next {
+    right: 15px;
+}
+
+
+/* =====================================
+   CONTADOR DE FOTOGRAFIAS
+===================================== */
+
+.gallery-counter {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+
+    z-index: 3;
+
+    background: rgba(40, 59, 43, 0.85);
+    color: white;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   CONTENIDO DE CADA CABAÑA
+===================================== */
+
+.cabin-content {
+    padding: 35px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.cabin-content h3 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--forest-900);
+    margin: 10px 0 12px;
+}
+
+.cabin-content p {
+    color: var(--text-soft);
+    line-height: 1.6;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+
+/* =====================================
+   CARACTERISTICAS DE LA CABAÑA
+===================================== */
+
+.cabin-features {
+    list-style: none;
+    margin: 18px 0 24px;
+    padding: 18px 0 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 12px;
+}
+
+.cabin-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    font-family: var(--font-text);
+    font-size: 0.95rem;
+    color: #2f3a2f;
+}
+
+/* Íconos de la carpeta iconos/ */
+.cabin-features li img {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.4rem;
+    border-radius: 50%;
+    background: rgba(255, 235, 205, 0.6);
+    object-fit: contain;
+}
+
+
+/* =====================================
+   BOTON CONSULTAR
+===================================== */
+
+.cabin-link {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-left: 100px;
+    width: fit-content;
+    margin-top: 10px;
+    padding: 8px 20px;
+
+    background-color: #354b36;
+    color: #fefae0;
+
+    border: 1px solid #354b36;
+    border-radius: 50px;
+
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.cabin-link:hover {
+    background-color: transparent;
+    color: #354b36;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   CONTROLES DEL CARRUSEL
+===================================== */
+
+.carousel-controls {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.carousel-arrows {
+    display: flex;
+    gap: 12px;
+}
+
+.carousel-btn {
+    position: static;
+    transform: none;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #354b36;
+    border-radius: 50%;
+    background: #354b36;
+    color: #fefae0;
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background: #536b50;
+    color: #fefae0;
+    border-color: #536b50;
+}
+
+/* Sin vuelta al principio: la flecha se apaga en el primero y el último */
+.carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* La cabaña que no está en foco se ve más tenue (solo si el JS está activo) */
+.js .cabin-card:not(.is-active) {
+    opacity: 0.55;
+}
+
+#carouselCounter {
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--moss-500);
+}
+
+/* Barra de progreso (el JS le cambia el width al span) */
+.carousel-progress {
+    height: 2px;
+    margin-top: 20px;
+    background: var(--track-bg);
+}
+
+.carousel-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--forest-700);
+    transition: width 0.6s ease;
+}
+
+/* =====================================
+   SECCION ENTORNO (GALERIA)
+===================================== */
+
+.entorno {
+    background-color: #e9edc9;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    /* contenido centrado en la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* arriba dejamos lugar para el header fijo */
+    padding: calc(var(--header-h) + 20px) 8% 50px;
+
+    /* misma regla que Cabañas: la sección queda pegada al borde superior */
+    scroll-margin-top: calc(-1 * (var(--header-h) + 30px));
+}
+
+.entorno :focus-visible {
+    outline-color: var(--olive-600);
+}
+
+.entorno-header {
+    width: 100%;
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.entorno-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--forest-900);
+    margin: 15px 0;
+}
+
+.entorno-header h2 em {
+    font-style: italic;
+    font-weight: 300;
+}
+
+.entorno-header p {
+    color: var(--olive-800);
+    line-height: 1.7;
+}
+
+/* --- Grilla --- */
+.entorno-grid {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(150px, 20vh, 230px);
+    gap: 14px;
+}
+
+.entorno-item {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: var(--track-bg);
+    cursor: zoom-in;
+    box-shadow: 0 8px 24px rgba(30, 38, 24, 0.18);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out),
+                box-shadow 0.4s var(--ease);
+}
+
+/* Solo se ocultan si el JS está activo (el JS agrega .visible al hacer scroll) */
+.js .entorno-item:not(.visible) {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+}
+
+.entorno-item:hover {
+    box-shadow: 0 16px 40px rgba(30, 38, 24, 0.35);
+}
+
+.entorno-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease), filter 0.5s var(--ease);
+}
+
+.entorno-item:hover img {
+    transform: scale(1.12);
+    filter: brightness(0.8) saturate(1.15);
+}
+
+/* Título que sube al pasar el mouse */
+.entorno-item figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 50px 20px 18px;
+
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--cream-100);
+
+    background: linear-gradient(to top, rgba(30, 38, 24, 0.85), transparent);
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+}
+
+.entorno-item:hover figcaption {
+    opacity: 1;
+    transform: none;
+}
+
+/* Variantes de tamaño */
+.item-grande {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.item-ancho,
+.entorno-item:nth-child(5),
+.entorno-item:nth-child(6) {
+    grid-column: span 2;
+}
+
+/* Entrada escalonada */
+.entorno-item:nth-child(2) { transition-delay: 0.08s; }
+.entorno-item:nth-child(3) { transition-delay: 0.16s; }
+.entorno-item:nth-child(4) { transition-delay: 0.24s; }
+.entorno-item:nth-child(5) { transition-delay: 0.32s; }
+.entorno-item:nth-child(6) { transition-delay: 0.4s; }
+
+/* --- Visor a pantalla completa --- */
+.visor {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(20, 26, 16, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
+}
+
+.visor.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.visor img {
+    max-width: 90vw;
+    max-height: 78vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    transform: scale(0.94);
+    transition: transform 0.4s var(--ease);
+}
+
+.visor.activo img {
+    transform: scale(1);
+}
+
+.visor-texto {
+    margin-top: 16px;
+    padding: 0 20px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--cream-100);
+}
+
+.visor button {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(240, 234, 210, 0.14);
+    color: var(--cream-100);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.visor button:hover {
+    background: rgba(240, 234, 210, 0.3);
+    transform: scale(1.1);
+}
+
+.visor-cerrar { top: 24px; right: 24px; }
+.visor-prev   { left: 24px; top: 50%; margin-top: -26px; }
+.visor-next   { right: 24px; top: 50%; margin-top: -26px; }
+
+
+/* =====================================
+   SECCIONES COMUNES (ubicación, reseñas, faq, reservar)
+===================================== */
+
+.seccion {
+    padding: calc(var(--header-h) + 40px) 8% 80px;
+    /* misma regla que Cabañas y Entorno: quedan pegadas al borde superior */
+    scroll-margin-top: calc(-1 * (var(--header-h) + 30px));
+}
+
+.seccion :focus-visible {
+    outline-color: var(--olive-600);
+}
+
+.seccion-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.seccion-header h2,
+.reservar-contenido h2 {
+    font-family: var(--font-display);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--forest-900);
+    margin: 15px 0;
+}
+
+.seccion-header h2 em,
+.reservar-contenido h2 em {
+    font-style: italic;
+    font-weight: 300;
+}
+
+.seccion-header p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   UBICACIÓN
+===================================== */
+
+.ubicacion {
+    background-color: var(--cream-100);
+}
+
+.ubicacion-grid {
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.ubicacion-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    padding: 35px 30px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    color: var(--text-soft);
+    font-size: 15px;
+}
+
+.ubicacion-datos strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--moss-500);
+}
+
+.ubicacion-datos a {
+    color: var(--forest-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ubicacion-datos a:hover {
+    color: var(--moss-400);
+}
+
+.ubicacion-mapa {
+    min-height: 380px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--track-bg);
+}
+
+.ubicacion-mapa iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    border: 0;
+    display: block;
+}
+
+
+/* =====================================
+   RESEÑAS
+===================================== */
+
+.resenas {
+    background-color: #e9edc9;
+}
+
+.resenas-grid {
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.resena {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 30px 26px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(30, 38, 24, 0.1);
+}
+
+.resena-estrellas {
+    color: #c9a227;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+.resena blockquote {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--forest-900);
+}
+
+.resena figcaption {
+    margin-top: auto;
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--moss-500);
+}
+
+
+/* =====================================
+   PREGUNTAS FRECUENTES
+===================================== */
+
+.faq {
+    background-color: var(--cream-100);
+}
+
+.faq-lista {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-lista details {
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid rgba(53, 75, 54, 0.15);
+    transition: box-shadow 0.3s var(--ease);
+}
+
+.faq-lista details[open] {
+    box-shadow: 0 8px 24px rgba(30, 38, 24, 0.1);
+}
+
+.faq-lista summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--forest-900);
+}
+
+.faq-lista summary::-webkit-details-marker {
+    display: none;
+}
+
+/* signo + que gira a × al abrir */
+.faq-lista summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--moss-500);
+    transition: transform 0.3s var(--ease);
+}
+
+.faq-lista details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-lista details p {
+    padding: 0 24px 22px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+
+/* =====================================
+   RESERVAR
+===================================== */
+
+.reservar {
+    background-color: var(--olive-800);
+    text-align: center;
+    padding-bottom: 100px;
+}
+
+.reservar :focus-visible {
+    outline-color: var(--sage-200);
+}
+
+.reservar-contenido {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.reservar .section-subtitle {
+    color: var(--sage-200);
+}
+
+.reservar-contenido h2 {
+    color: var(--cream-100);
+}
+
+.reservar-contenido h2 em {
+    color: var(--sage-200);
+}
+
+.reservar-contenido p {
+    color: var(--cream-200);
+    line-height: 1.7;
+}
+
+/* Reservar más compacta */
+.reservar.seccion {
+    padding: 50px 8%;
+    scroll-margin-top: 0;
+}
+
+.reservar h2 {
+    font-size: clamp(28px, 3.5vw, 40px);
+    margin: 8px 0;
+}
+
+.reservar .hero-actions {
+    margin-top: 24px;
+}
+
+/* Reservar con foto de fondo */
+.reservar.seccion {
+    background:
+        linear-gradient(rgba(30, 38, 24, 0.65), rgba(30, 38, 24, 0.75)),
+        url("../img/bosque.jpeg") center / cover no-repeat;
+    padding: 80px 8%;
+}
+
+/* Ubicación y Reseñas: pantalla completa, igual que Cabañas y Entorno */
+.ubicacion,
+.resenas {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 50px;
+}
+
+/* Necesario con flex: si no, los bloques se angostan por el margin auto */
+.ubicacion > *,
+.resenas > * {
+    width: 100%;
+}
+
+/* =========================================
+   RESPONSIVE
+   (todo junto y al final, para que gane sobre las reglas base)
+   ========================================= */
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    /* Cabañas */
+    .cabanas {
+        padding: 80px 6%;
+    }
+
+    .cabanas-header {
+        margin-bottom: 40px;
+    }
+
+    .cabin-card {
+        grid-template-columns: 1fr;
+    }
+
+    .cabin-gallery {
+        height: 380px;
+    }
+
+    .cabin-content {
+        padding: 28px 24px;
+    }
+
+    .cabin-link {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+
+    /* el carrusel se estira hasta el borde de la pantalla,
+       así la siguiente cabaña asoma sin cortarse en el margen */
+    .carousel-track {
+        margin-inline: -6vw;
+        padding-inline: 6vw;
+        scroll-padding-inline: 6vw;
+    }
+
+    /* Entorno */
+    .entorno {
+        padding: calc(var(--header-h) + 20px) 6% 40px;
+    }
+
+    .entorno-header {
+        margin-bottom: 30px;
+    }
+
+    .entorno-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: clamp(140px, 18vh, 200px);
+    }
+
+    .entorno-item:nth-child(5),
+    .entorno-item:nth-child(6) {
+        grid-column: span 1;
+    }
+
+    /* Ubicación, reseñas, faq */
+    .seccion {
+        padding: calc(var(--header-h) + 20px) 6% 60px;
+    }
+
+    .ubicacion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ubicacion-mapa,
+    .ubicacion-mapa iframe {
+        min-height: 300px;
+    }
+
+    .resenas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celular */
+@media (max-width: 700px) {
+    header img {
+        height: 60px;
+    }
+
+    /* Menú completo: barra fija abajo */
+    header nav {
+        position: fixed;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: min(94%, 440px);
+        gap: 2px;
+        padding: 5px;
+        z-index: 150;
+    }
+
+    header nav a {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 4px;
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    header nav a.nav-cta {
+        flex: 1.2;
+        margin-left: 2px;
+        padding: 11px 4px;
+    }
+
+    /* deja lugar a la barra de abajo */
+    .reservar {
+        padding-bottom: 120px;
+    }
+
+    /* Portada: se ve más foto y el texto baja */
+    .hero {
+        align-items: flex-end;
+        padding: 120px 6% 130px; /* el espacio de abajo deja lugar a la barra de menú */
+    }
+
+    /* mueve la foto para que aparezca la cabaña */
+    .hero > img {
+        object-position: 78% center;
+    }
+
+    /* degradé más liviano: oscuro solo abajo, donde está el texto */
+    .hero::before {
+        background: linear-gradient(
+            to bottom,
+            rgba(30, 38, 24, 0.35) 0%,
+            rgba(30, 38, 24, 0.05) 35%,
+            rgba(30, 38, 24, 0.45) 65%,
+            rgba(30, 38, 24, 0.85) 100%
+        );
+    }
+
+    /* título más chico para tapar menos la foto */
+    .hero h1 {
+        font-size: clamp(2rem, 9vw, 2.6rem);
+    }
+
+    .hero-actions {
+        margin-top: 28px;
+    }
+
+    .btn {
+        padding: 14px 24px;
+    }
+
+    .cabin-gallery {
+        height: 280px;
+    }
+
+    .gallery-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .cabin-content h3 {
+        font-size: 26px;
+    }
+
+    /* en celular se desliza con el dedo: no hacen falta las flechas */
+    .carousel-controls {
+        display: none;
+    }
+
+    .carousel-track {
+        gap: 14px;
+    }
+
+    .cabin-card {
+        flex-basis: 86%;
+    }
+}
+
+/* Celular: entorno, faq */
+@media (max-width: 560px) {
+    .entorno-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 240px;
+        gap: 10px;
+    }
+
+    .item-grande,
+    .item-ancho {
+        grid-column: span 1;
+    }
+
+    .item-grande {
+        grid-row: span 1;
+    }
+
+    /* en celular no hay hover: el título queda siempre visible */
+    .entorno-item figcaption {
+        opacity: 1;
+        transform: none;
+    }
+
+    .visor-prev { left: 8px; }
+    .visor-next { right: 8px; }
+
+    .faq-lista summary {
+        padding: 18px 18px;
+        font-size: 1.05rem;
+    }
+
+    .faq-lista details p {
+        padding: 0 18px 20px;
+    }
+}
+
+/* Celular chico: características en una columna */
+@media (max-width: 480px) {
+    .cabin-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   ACCESIBILIDAD: respetar "reducir movimiento"
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+    html,
+    .carousel-track {
+        scroll-behavior: auto;
+    }
+
+    .w {
+        animation: none;
+    }
+
+    .btn,
+    header nav a,
+    .skip-link,
+    .carousel-track,
+    .cabin-gallery img,
+    .gallery-btn,
+    .carousel-btn,
+    .cabin-link,
+    .carousel-progress span,
+    .entorno-item,
+    .entorno-item img,
+    .entorno-item figcaption,
+    .visor,
+    .visor img,
+    .visor button,
+    .faq-lista details,
+    .faq-lista summary::after {
+        transition: none;
+    }
+
+    /* que las fotos no queden ocultas sin la animación */
+    .js .entorno-item:not(.visible) {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================
+   AJUSTES PARA MÓVILES, TABLETS Y NOTEBOOKS
+   Pegar al FINAL de la hoja de estilos
+   ========================================= */
+
+/* Tablets y notebooks chicas: que el menú entre en una línea */
+@media (min-width: 701px) and (max-width: 1100px) {
+    header img { height: 70px; }
+    header nav { overflow-x: auto; scrollbar-width: none; }
+    header nav a { padding: 9px; font-size: 13px; }
+    header nav a.nav-cta { margin-left: 2px; padding: 10px 14px; }
+}
+
+/* Tablets: que el header no tape el título de Cabañas */
+@media (max-width: 900px) {
+    .cabanas { padding-top: calc(var(--header-h) + 30px); }
+}
+
+/* Celulares */
+@media (max-width: 700px) {
+    /* si los enlaces no entran, el menú se desliza y "Reservar" queda fijo */
+    header nav { overflow-x: auto; scrollbar-width: none; }
+    header nav a { flex: 1 0 auto; padding: 11px 8px; }
+    header nav a.nav-cta {
+        position: sticky;
+        right: 0;
+        flex: 0 0 auto;
+        padding: 11px 12px;
+    }
+
+    /* la barra de abajo no tapa el final de cada sección */
+    .cabanas,
+    .entorno,
+    .ubicacion,
+    .resenas,
+    .faq {
+        padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* Escritorio y notebooks: botón centrado en la tarjeta */
+@media (min-width: 901px) {
+    .cabin-link {
+        align-self: center;
+        margin-left: 0;
+    }
+}
+
+/* Notebooks angostas: más lugar para el texto de la cabaña */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .cabanas,
+    .entorno,
+    .ubicacion,
+    .resenas,
+    .faq {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .cabin-card { grid-template-columns: 1fr 1fr; }
+    .cabin-content { padding: 28px 22px; }
+}
+
+/* Notebooks de poca altura (1366x768, 1280x720) */
+@media (min-width: 901px) and (max-height: 800px) {
+    .cabanas,
+    .entorno,
+    .ubicacion,
+    .resenas {
+        padding-top: calc(var(--header-h) + 20px);
+        padding-bottom: 24px;
+    }
+
+    .cabanas-header,
+    .entorno-header,
+    .seccion-header { margin-bottom: 20px; }
+
+    .cabanas-header h2,
+    .entorno-header h2,
+    .seccion-header h2 {
+        font-size: 40px;
+        margin: 6px 0;
+    }
+
+    .cabin-gallery { height: clamp(320px, calc(100vh - 340px), 470px); }
+    .cabin-content { padding: 20px 24px; }
+    .cabin-content h3 { font-size: 26px; margin: 0 0 8px; }
+    .cabin-features { margin: 12px 0; padding-top: 12px; gap: 8px 10px; }
+    .carousel-controls { margin-top: 14px; }
+    .carousel-progress { margin-top: 10px; }
+
+    .entorno-grid { grid-auto-rows: clamp(110px, 17vh, 150px); }
+
+    .ubicacion-mapa,
+    .ubicacion-mapa iframe { min-height: 300px; }
+}
+
+/* Pantallas táctiles: no hay mouse, los títulos quedan visibles */
+@media (hover: none) {
+    .entorno-item figcaption {
+        opacity: 1;
+        transform: none;
+    }
+
+    .entorno-item:hover img {
+        transform: none;
+        filter: none;
+    }
+}
+
+/* Celular acostado */
+@media (orientation: landscape) and (max-height: 500px) {
+    header img { height: 55px; }
+    .hero { padding-top: 100px; padding-bottom: 90px; }
+    .hero h1 { font-size: 2rem; }
+    .hero-actions { margin-top: 18px; }
+    .cabin-gallery { height: 220px; }
+    .visor img { max-height: 68vh; }
+}
+
+/* =====================================
+   FOOTER CON REDES
+   (reemplaza al bloque FOOTER anterior)
+===================================== */
+
+.pie {
+    background: var(--cream-100);
+    color: var(--olive-900);
+    padding: 70px 8% 30px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.pie-marca {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--forest-900);
+    margin-bottom: 8px;
+}
+
+.pie-redes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.pie-redes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+
+    border: 1px solid var(--forest-700);
+    border-radius: 999px;
+    color: var(--forest-700);
+
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.pie-redes a:hover {
+    background: var(--forest-700);
+    color: var(--cream-100);
+}
+
+.pie-redes i {
+    font-size: 18px;
+}
+
+.pie-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 26px;
+}
+
+.pie-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.pie :focus-visible {
+    outline-color: var(--olive-600);
+}
+
+.pie-legal {
+    max-width: 1150px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(53, 75, 54, 0.2);
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .pie {
+        padding: 50px 6% calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .reservar {
+        padding-bottom: 60px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pie-redes a {
+        transition: none;
+    }
+}
+
+/* === REVISIÓN FINAL (pegar al final de estilos.css) === */
+.hero-lugar {
+    margin-top: 18px;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+/* Reservar: llega exacto y se lee aunque la foto no cargue */
+.reservar.seccion {
+    background-color: var(--olive-800);
+    padding-top: calc(var(--header-h) + 40px);
+    scroll-margin-top: calc(-1 * (var(--header-h) + 30px));
+}
+
+/* Tablet: reseñas en dos columnas */
+@media (min-width: 600px) and (max-width: 900px) {
+    .resenas-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Celular: reseñas deslizables, para que la página no sea tan larga */
+@media (max-width: 599px) {
+    .resenas-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 16px;
+    }
+
+    .resena {
+        flex: 0 0 85%;
+        scroll-snap-align: start;
+    }
+}
+
+/* Botón de 3 líneas: oculto en tablet y escritorio */
+.menu-btn {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    /* Portada más oscura para que se lea el texto */
+    .hero::before {
+        background: linear-gradient(
+            to bottom,
+            rgba(30, 38, 24, 0.65) 0%,
+            rgba(30, 38, 24, 0.55) 35%,
+            rgba(30, 38, 24, 0.75) 65%,
+            rgba(30, 38, 24, 0.92) 100%
+        );
+    }
+
+    .js .menu-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 48px;
+        height: 48px;
+        margin-left: auto;
+        border: 1px solid rgba(240, 234, 210, 0.25);
+        border-radius: 50%;
+        background: rgba(30, 38, 24, 0.85);
+        cursor: pointer;
+    }
+
+    .menu-btn span {
+        width: 20px;
+        height: 2px;
+        background: var(--cream-100);
+        transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+
+    /* Las 3 líneas se convierten en una X */
+    .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Menú desplegable debajo del encabezado */
+    .js header nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        bottom: auto;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: calc(100svh - 120px);
+        margin: 0;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        overflow-y: auto;
+        border-radius: 20px;
+        background: rgba(30, 38, 24, 0.97);
+    }
+
+    .js header nav.abierto {
+        display: flex;
+    }
+
+    .js header nav a {
+        flex: none;
+        padding: 14px 16px;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .js header nav a.nav-cta {
+        position: static;
+        flex: none;
+        margin: 4px 0 0;
+        padding: 14px 16px;
+        text-align: center;
+    }
+
+    /* Ya no hay barra abajo: se quita el espacio que le dejábamos */
+    .hero { padding: 120px 6% 50px; }
+
+    .cabanas,
+    .entorno,
+    .ubicacion,
+    .resenas,
+    .faq { padding-bottom: 50px; }
+
+    .reservar.seccion { padding-bottom: 60px; }
+
+    .pie { padding-bottom: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-btn span { transition: none; }
+}
