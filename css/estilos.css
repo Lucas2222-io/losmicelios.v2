@@ -1854,6 +1854,15 @@ h1 .acento {
   }
 }
 
+.pie-credito {
+  font-size: .8rem;
+  opacity: .7;
+  margin-top: 4px;
+}
+.pie-credito a {
+  color: inherit;
+  text-decoration: underline;
+}
 
 /* =========================================
    VIDEOS Y FOTOS CON EL MISMO TAMAÑO
