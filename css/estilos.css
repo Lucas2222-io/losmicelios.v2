@@ -2017,6 +2017,22 @@ h1 .acento {
     margin: 0;
 }
 
+@media (max-width: 768px) {
+
+    .gallery-btn {
+        z-index: 20;
+        position: absolute;
+    }
+
+    .gallery-btn.prev {
+        left: 12px;
+    }
+
+    .gallery-btn.next {
+        right: 12px;
+    }
+
+}
 
 /* =========================================
    FLECHAS DE LAS FOTOS MÁS TRANSPARENTES + FOTO AMPLIABLE
