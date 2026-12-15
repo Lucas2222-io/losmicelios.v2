@@ -2013,13 +2013,13 @@ h1 .acento {
    FLECHAS DE LAS FOTOS MÁS TRANSPARENTES + FOTO AMPLIABLE
 ========================================= */
 .gallery-btn {
-    background: rgba(254, 250, 224, 0.637);
+    background: rgba(254, 250, 224, 0.39);
     -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
 }
 
 .gallery-btn:hover {
-    background: rgba(254, 250, 224, 0.75);
+    background: rgba(221, 217, 188, 0.75);
     color: var(--forest-900);
 }
 
