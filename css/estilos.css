@@ -2017,8 +2017,16 @@ h1 .acento {
     margin: 0;
 }
 
-/* CORRECCIÓN VISOR DE FOTOS - SOLO CELULARES */
-@media (max-width: 700px) {
+/* =========================================
+   VISOR DE FOTOS - FLECHAS VISIBLES
+   CELULARES Y TABLETS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .visor {
+        isolation: isolate;
+    }
 
     .visor img {
         position: relative;
@@ -2026,15 +2034,18 @@ h1 .acento {
     }
 
     .visor button {
-        z-index: 10;
+        position: absolute;
+        z-index: 20;
     }
 
     .visor-prev {
         left: 12px;
+        top: 50%;
     }
 
     .visor-next {
         right: 12px;
+        top: 50%;
     }
 
 }
